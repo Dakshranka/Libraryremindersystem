@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="card-title">{{ row['Book Title'] }}</h3>
+    <p class="mb-1"><strong>Student:</strong> {{ row['Student Name'] }}</p>
+    <p class="mb-1"><strong>Email:</strong> {{ row['Email'] }}</p>
+    <p class="mb-3"><strong>Due Date:</strong> {{ row['Due Date'] }}</p>
+
+    <form method="post" action="/send/{{ idx }}" style="display:inline-block">
+      <button class="btn btn-success">Send Reminder + Invite</button>
+    </form>
+    <button id="previewBtn" class="btn btn-outline-secondary ms-2">Preview</button>
+    <a class="btn btn-secondary ms-2" href="/records">Back</a>
+
+    {% if recs %}
+      <hr>
+      <h5>Recommended for you</h5>
+      <ul>
+        {% for r in recs %}
+          <li>{{ r }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+
+    <!-- Preview Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="previewModalLabel">Email Preview</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+                  <div class="modal-body" id="previewContent">
+                    <!-- Email HTML preview will be injected here -->
+                  </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    document.getElementById('previewBtn').addEventListener('click', function(){
+      const idx = {{ idx }};
+      fetch(`/preview/${idx}`)
+        .then(resp => {
+          if (!resp.ok) throw new Error('Failed to load preview');
+          return resp.text();
+        })
+        .then(html => {
+          // inject HTML into modal body
+          document.getElementById('previewContent').innerHTML = html;
+          const modalEl = document.getElementById('previewModal');
+          const modal = new bootstrap.Modal(modalEl);
+          modal.show();
+        })
+        .catch(err => {
+          alert('Could not load preview: ' + err.message);
+        });
+    });
+    </script>
+{% endblock %}

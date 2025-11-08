@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Settings</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Sender Email</label>
+    <input class="form-control" name="sender_email" value="{{ current.sender_email }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Sender Password (App Password recommended)</label>
+    <input class="form-control" name="sender_password" value="{{ current.sender_password }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Recommendation Source</label>
+    <select class="form-select" name="recommender_pref">
+      <option value="auto" {% if current.recommender_pref == 'auto' %}selected{% endif %}>Auto (external if available, otherwise local)</option>
+      <option value="external" {% if current.recommender_pref == 'external' %}selected{% endif %}>External (Gemmini API)</option>
+      <option value="local" {% if current.recommender_pref == 'local' %}selected{% endif %}>Local (catalog or title-based)</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-secondary ms-2" href="/">Back</a>
+</form>
+{% endblock %}

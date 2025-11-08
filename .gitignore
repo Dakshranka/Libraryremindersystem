@@ -1,0 +1,24 @@
+.env
+__pycache__/
+*.pyc
+
+# Credentials and tokens
+credentials.json
+token.json
+token_*.json
+config.json
+.credentials.json
+.token.json
+
+# Secrets: keys and certificates
+*.pem
+*.key
+*.crt
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+desktop.ini

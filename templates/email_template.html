@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background-color: #ffffff;
+      max-width: 600px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      background-color: #004aad;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .content {
+      padding: 30px;
+      line-height: 1.6;
+    }
+    .content h2 {
+      color: #004aad;
+      margin-bottom: 10px;
+    }
+    .details {
+      background-color: #f2f4f8;
+      border-left: 4px solid #004aad;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      background-color: #004aad;
+      color: white;
+      padding: 15px;
+      font-size: 13px;
+    }
+    a.button {
+      display: inline-block;
+      background-color: #004aad;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    a.button:hover {
+      background-color: #00398a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      📚 Library Due Date Reminder
+    </div>
+    <div class="content">
+      <p>Dear <strong>{{ name }}</strong>,</p>
+      <p>This is a gentle reminder that the following book is due for return soon. Kindly ensure that you return or renew the book on time to avoid any late fees.</p>
+      
+      <div class="details">
+        <p><strong>Book ID:</strong> {{ book_id }}</p>
+        <p><strong>Book Title:</strong> {{ book_title }}</p>
+        <p><strong>Due Date:</strong> {{ due_date }}</p>
+      </div>
+
+      <p>If you have already returned the book, please disregard this message.</p>
+      <p>You may also add this reminder to your calendar to stay on track:</p>
+
+      <a href="{{ calendar_link }}" class="button">View Calendar Event</a>
+
+      {% if recs %}
+        <hr>
+        <h4>Recommended books you might like</h4>
+        <ul>
+          {% for r in recs %}
+            <li>{{ r }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <p>Thank you for being a responsible library member!</p>
+      <p>Best regards,<br><strong>The Library Team</strong></p>
+    </div>
+    <div class="footer">
+      &copy; 2025 City Central Library | All Rights Reserved
+    </div>
+  </div>
+</body>
+</html>

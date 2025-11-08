@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Library Records</h1>
+  <form method="post" action="/run_all">
+    <button class="btn btn-success" type="submit">Run Batch Reminders</button>
+  </form>
+</div>
+
+<table class="table table-hover shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>#</th>
+      <th>Student</th>
+      <th>Email</th>
+      <th>Book Title</th>
+      <th>Due Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i, r in records_with_index %}
+    <tr>
+      <td>{{ i }}</td>
+      <td>{{ r['Student Name'] }}</td>
+      <td>{{ r['Email'] }}</td>
+      <td>{{ r['Book Title'] }}</td>
+      <td>{{ r['Due Date'] }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="/details/{{i}}">Details</a>
+        <form style="display:inline" method="post" action="/send/{{i}}">
+          <button class="btn btn-sm btn-outline-primary" type="submit">Send Reminder</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
